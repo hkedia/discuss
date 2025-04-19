@@ -3,9 +3,10 @@
 import { Input, Button, Textarea, Popover, PopoverTrigger, PopoverContent } from "@nextui-org/react"
 import * as actions from '@/actions'
 import { useActionState, startTransition } from "react"
+import FormButton from "../common/form-button"
 
 export default function TopicCreateForm() {
-  const [formState, action] = useActionState(actions.createTopic, {
+  const [formState, action, isPending] = useActionState(actions.createTopic, {
     errors: {}
   })
 
@@ -46,7 +47,7 @@ export default function TopicCreateForm() {
               ? <div className="rounded p-2 bg-red-200 border border-red-400">{formState.errors._form?.join(', ')}</div>
               : null
             }
-            <Button type="submit">Submit</Button>
+            <FormButton isLoading={isPending}>Save</FormButton>
           </div>
         </form>
       </PopoverContent>
