@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Navbar, NavbarBrand, NavbarContent, NavbarItem, Input } from "@nextui-org/react";
+import { Navbar, NavbarBrand, NavbarContent, NavbarItem } from "@nextui-org/react";
 import HeaderAuth from "./header-auth";
+import SearchInput from "./search-input";
+import { Suspense } from "react";
 
 export default function Header() {
   return (
@@ -9,7 +11,9 @@ export default function Header() {
         <Link href="/" className="font-bold">Discuss</Link>
         <NavbarContent justify="center">
           <NavbarItem>
-            <Input />
+            <Suspense>
+              <SearchInput />
+            </Suspense>
           </NavbarItem>
         </NavbarContent>
         <NavbarContent justify="end">
